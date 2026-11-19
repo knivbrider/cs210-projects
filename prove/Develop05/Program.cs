@@ -4,6 +4,12 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello Develop05 World!");
+        //BaseGoal myGoal = new BaseGoal();
+        //Console.WriteLine(myGoal.GetConsoleString());
+
+        SimpleGoal mySimple = new SimpleGoal();
+        Console.WriteLine(mySimple.GetConsoleString());
+        mySimple.MarkComplete();
+        Console.WriteLine(mySimple.GetConsoleString());
     }
 }
