@@ -60,4 +60,6 @@ abstract class BaseGoal
         return _points;
     }
 
+    public abstract int RecordEvent();
+
 }
