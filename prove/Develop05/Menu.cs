@@ -1,4 +1,6 @@
+using System.ComponentModel;
 using System.Net;
+using System.Runtime.InteropServices.Marshalling;
 
 class Menu
 {
@@ -25,19 +27,20 @@ class Menu
                 {
                     throw new OverflowException();
                 }
+                Console.Write("".PadRight(Console.WindowWidth)+"\r"); //clears the next line just in case
                 break;
             }
             catch (OverflowException)
             {
                 Console.Write($"### ERROR: Please enter an int between 1 and {maxChoices} ###");
-                Console.CursorTop -= 1;
-                Console.Write("".PadRight(30)+"\r    > ");
+                Console.CursorTop -= 2;
+                Console.Write("".PadRight(Console.WindowWidth)+"\r    > ");
             }
             catch (FormatException)
             {
                 Console.Write("### ERROR: Please enter an int in numerals ('1' not 'one') ###");
-                Console.CursorTop -= 1;
-                Console.Write("".PadRight(30)+"\r    > ");
+                Console.CursorTop -= 2;
+                Console.Write("".PadRight(Console.WindowWidth)+"\r    > ");
             }
         }
         return response;
@@ -53,10 +56,15 @@ class Menu
         Console.Write($"{_footer}");        
     }
 
+    protected virtual void ProduceOutcome(int selection)
+    {
+        Console.WriteLine($"Selected option {selection}.");
+    } 
+
     public void OpenMenu()
     {
         DisplayMenu();
-        MakeChoice(_menuOptions.Count);
+        ProduceOutcome(MakeChoice(_menuOptions.Count));
     }
 
 }
