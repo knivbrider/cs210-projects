@@ -4,15 +4,15 @@ using System.Runtime.InteropServices.Marshalling;
 
 class Menu
 {
-    private string _header {get; set;}
-    private List<string> _menuOptions;
-    private string _footer;
+    protected string _header {get; set;}
+    protected List<string> _menuOptions;
+    protected string _footer;  
 
-    public Menu(List<string> menuOptions, string header = "Menu:", string footer = "Select Option:\n    > ")
+    public Menu(List<string> menuOptions, string header = "Menu:", string footer = "Select Option:")
     {
         _header = header;
         _menuOptions = menuOptions;
-        _footer = footer;
+        _footer = $"{footer}\n    > ";
     }
 
     private int MakeChoice(int maxChoices)
@@ -32,13 +32,13 @@ class Menu
             }
             catch (OverflowException)
             {
-                Console.Write($"### ERROR: Please enter an int between 1 and {maxChoices} ###");
+                Console.Write($"### ERROR: Please enter an int between 1 and {maxChoices} ###".PadRight(Console.WindowWidth));
                 Console.CursorTop -= 2;
                 Console.Write("".PadRight(Console.WindowWidth)+"\r    > ");
             }
             catch (FormatException)
             {
-                Console.Write("### ERROR: Please enter an int in numerals ('1' not 'one') ###");
+                Console.Write("### ERROR: Please enter an int in numerals ('1' not 'one') ###".PadRight(Console.WindowWidth));
                 Console.CursorTop -= 2;
                 Console.Write("".PadRight(Console.WindowWidth)+"\r    > ");
             }
