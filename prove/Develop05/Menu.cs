@@ -56,7 +56,7 @@ class Menu
         Console.Write($"{_footer}");        
     }
 
-    protected virtual void ProduceOutcome(int selection)
+    protected virtual void ProduceOutcome(int selection) //might make this abstract going forward. Or make more usable for simple menus.
     {
         Console.WriteLine($"Selected option {selection}.");
     } 
